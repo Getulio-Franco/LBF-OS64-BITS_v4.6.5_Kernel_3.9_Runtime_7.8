@@ -3,7 +3,7 @@ SISTEMA OPERACIONAL  x86-64 BITS
 
 # LBF-OS64 BITS — Sistema Operacional Construído do Zero
 
-**Arquitetura x86-64 | Kernel C + Assembly | FAT32 | USB EHCI | Explorer | Runtime 7.8 | SDK**
+**Arquitetura x86-64 | Kernel C + Assembly | FAT32 | USB EHCI | Explorer | Runtime 7.7 | SDK**
 
 \<p align="center">   \<strong>Tecnologia construída por dentro, com transparência, controle e liberdade para desenvolver.\</strong> \</p>
 
