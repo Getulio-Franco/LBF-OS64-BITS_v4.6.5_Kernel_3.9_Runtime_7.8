@@ -1,0 +1,91 @@
+# ==============================================================================
+# LBF OS - SCRIPT DE COMPILAÇÃO TRADICIONAL EXPANDIDA (RING3 - RUNTIME E SDK)
+# ==============================================================================
+
+rm -f *.o events/*.o gui/*.o Software_Explorer/*.o system/*.o Runtime_sdk/*.o Runtime_sdk/sdk/*.o Runtime_sdk/components/*.o Runtime_Neural/core/*.o Runtime_Neural/neural/*.o  Runtime_Neural/Software/*.o net_user/*.o Runtime_Banco/Software/*.o Runtime_Banco/core_banco/*.o Runtime_Banco/lib_banco/*.o Runtime_Banco/sys_banco/*.o Browser/crypto/*.o Browser/*.o
+
+nasm -f elf64 system/memcpy.asm -o system/memcpy_asm.o
+nasm -f elf64 system/memset.asm -o system/memset_asm.o
+nasm -f elf64 system/syscall.asm -o system/syscall_asm.o
+nasm -f elf64 system/setjmp.asm -o system/setjmp_asm.o
+
+# 1. Sistema e Runtime (A base do executável)
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -c system/crt0.c -o system/crt0.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/string.c -o system/string.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/lv_icons.c -o system/lv_icons.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/sysutils.c -o system/sysutils.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/malloc.c -o system/malloc.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/graphics.c -o system/graphics.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/fonts.c -o system/fonts.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c system/utf_8.c -o system/utf_8.o
+
+# ------------- Eventos inicio --------------------------
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c events/cursor_engine.c -o events/cursor_engine.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c events/input_events.c -o events/input_events.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c events/mouse_geometry.c -o events/mouse_geometry.o
+# ------------- Eventos fim -----------------------------
+
+# ------------- Complemento gui -------------------------
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c gui/gui_interaction.c -o gui/gui_interaction.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c gui/window_drag.c -o gui/window_drag.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c gui/z_order.c -o gui/z_order.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c gui/wm.c -o gui/wm.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c gui/gui.c -o gui/gui.o
+
+# 2. Biblioteca Visual e RAD - COMPONENTES
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/libgui.c -o Runtime_sdk/sdk/libgui.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TButton.c -o Runtime_sdk/sdk/TButton.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TLabel.c -o Runtime_sdk/sdk/TLabel.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TEdit.c -o Runtime_sdk/sdk/TEdit.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TMemo.c -o Runtime_sdk/sdk/TMemo.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TComboBox.c -o Runtime_sdk/sdk/TComboBox.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TCheckBox.c -o Runtime_sdk/sdk/TCheckBox.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TRadioButton.c -o Runtime_sdk/sdk/TRadioButton.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TImage.c -o Runtime_sdk/sdk/TImage.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TForm.c -o Runtime_sdk/sdk/TForm.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TPanel.c -o Runtime_sdk/sdk/TPanel.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TScrollBar.c -o Runtime_sdk/sdk/TScrollBar.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TListView.c -o Runtime_sdk/sdk/TListView.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TWebImage.c -o Runtime_sdk/sdk/TWebImage.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TWebPage.c -o Runtime_sdk/sdk/TWebPage.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TStringGrid.c -o Runtime_sdk/sdk/TStringGrid.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TComboBoxEx.c -o Runtime_sdk/sdk/TComboBoxEx.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/sdk/TClipboard.c -o Runtime_sdk/sdk/TClipboard.o
+
+# BROWSER
+
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/web_html.c -o Browser/web_html.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/web_img.c -o Browser/web_img.o
+
+
+# BROWSER CRYPTO
+
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/sha256.c -o Browser/crypto/sha256.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/hmac.c -o Browser/crypto/hmac.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/tls_prf.c -o Browser/crypto/tls_prf.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/x25519.c -o Browser/crypto/x25519.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/aes_gcm.c -o Browser/crypto/aes_gcm.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/tls.c -o Browser/crypto/tls.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/rng.c -o Browser/crypto/rng.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/x509.c -o Browser/crypto/x509.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/ec256.c -o Browser/crypto/ec256.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Browser/crypto/rsa_verify.c -o Browser/crypto/rsa_verify.o
+
+
+# SERIAL E IPC
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/components/TOSSerial.c -o Runtime_sdk/components/TOSSerial.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -Isystem -I. -c Runtime_sdk/components/TOS_IPC.c -o Runtime_sdk/components/TOS_IPC.o
+
+# INTERNET
+
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/net_interface.c -o net_user/net_interface.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/arp.c -o net_user/arp.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/ip.c -o net_user/ip.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/icmp.c -o net_user/icmp.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/udp.c -o net_user/udp.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/tcp.c -o net_user/tcp.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/socket.c -o net_user/socket.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/net_poll.c -o net_user/net_poll.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/dns.c -o net_user/dns.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/dhcp.c -o net_user/dhcp.o
+gcc -O3 -msse3 -m64 -ffreestanding -fno-stack-protector -fno-pie -I. -c net_user/net_utils.c -o net_user/net_utils.o
