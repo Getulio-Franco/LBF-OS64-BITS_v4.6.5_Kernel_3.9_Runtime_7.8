@@ -3,11 +3,15 @@ SISTEMA OPERACIONAL  x86-64 BITS
 
 # LBF-OS64 BITS — Sistema Operacional Construído do Zero
 
-**Arquitetura x86-64 | Kernel C + Assembly | FAT32 | USB EHCI | Explorer | Runtime 7.7 | SDK**
+LBF-OS64 BITS — Sistema Operacional Construído do Zero
 
-\<p align="center">   \<strong>Tecnologia construída por dentro, com transparência, controle e liberdade para desenvolver.\</strong> \</p>
+Arquitetura x86-64 | Kernel C + Assembly | FAT32 | USB EHCI | Explorer | Runtime 7.7 | SDK
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Architecture-x86__64-blue?style=for-the-badge](https://img.shields.io/badge/Architecture-x86__64-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Kernel-C%20%2B%20Assembly-orange?style=for-the-badge](https://img.shields.io/badge/Kernel-C%20%2B%20Assembly-orange?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Filesystem-FAT32-green?style=for-the-badge](https://img.shields.io/badge/Filesystem-FAT32-green?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/USB-EHCI-blue?style=for-the-badge](https://img.shields.io/badge/USB-EHCI-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/SDK-Runtime%207.7-red?style=for-the-badge](https://img.shields.io/badge/SDK-Runtime%207.7-red?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge](https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge)" /> \</p>
+<p align="center">   <strong>Tecnologia construída por dentro, com transparência, controle e liberdade para desenvolver.</strong> </p>
+
+<p align="center">   <img src="https://img.shields.io/badge/Architecture-x86__64-blue?style=for-the-badge" />   <img src="https://img.shields.io/badge/Kernel-C%20%2B%20Assembly-orange?style=for-the-badge" />   <img src="https://img.shields.io/badge/Filesystem-FAT32-green?style=for-the-badge" />   <img src="https://img.shields.io/badge/USB-EHCI-blue?style=for-the-badge" />   <img src="https://img.shields.io/badge/SDK-Runtime%207.7-red?style=for-the-badge" />   <img src="https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge" /> </p>
+
+
 
 ---
 
